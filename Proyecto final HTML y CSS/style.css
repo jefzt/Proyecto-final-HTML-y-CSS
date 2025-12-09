@@ -1,0 +1,93 @@
+
+:root {
+    --bg: #0d0d0d;
+    --panel: #000000;
+    --accent: hsl(197, 100%, 50%);
+    --text: #00b7ff;
+    --radius: 10px;
+    --speed: 0.25s ease;
+    --shadow: 0 0 10px #00b7ff;
+}
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: "Courier New", monospace;
+    color: var(--text);
+}
+
+header {
+    background: var(--panel);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.main {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+.title {
+    margin: 20px 0 10px 0;
+    text-align: center;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--panel);
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: transform var(--speed), box-shadow var(--speed),
+        background var(--speed);
+}
+
+.card:hover {
+    background: #222;
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+.energy-bar {
+    width: 100%;
+    height: 22px;
+    background: #f80707;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.energy-fill {
+    width: 60%;
+    height: 100%;
+    background: var(--accent);
+    animation: pulse 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scaleX(1);
+    }
+    100% {
+        transform: scaleX(0.94);
+    }
+}
+.footer {
+    background: var(--panel);
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    box-shadow: var(--shadow);
+}
+@media (max-width: 600px) {
+    .card {
+        padding: 20px;
+    }
+}
